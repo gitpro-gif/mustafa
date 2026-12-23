@@ -1,0 +1,1989 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chandrapur Tile House — Floor, Wall &amp; Parking Tiles</title>
+  <!-- Tailwind CSS via CDN for responsive layout and utility styling -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Inter Font for sharp architectural typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    // Extend Tailwind with Inter font & custom neutral palette
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+          },
+          colors: {
+            surface: '#F7F7F5',
+            line: '#E5E5E5',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* =====================================================================
+       BASE & TYPOGRAPHY
+       Clean architectural showroom look (#FFFFFF & #F7F7F5)
+       ===================================================================== */
+    * {
+      box-sizing: border-box;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #FFFFFF;
+      color: #111111;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Hide scrollbars cleanly for horizontal filter pills on mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* =====================================================================
+       PROCEDURAL TILE TEXTURES (Zero External Images)
+       10 high-craft CSS/SVG tile surfaces with glossy/matte sheen
+       ===================================================================== */
+    .tile-swatch {
+      position: relative;
+      overflow: hidden;
+      background-color: #EAEAE6;
+    }
+
+    /* Subtle glossy diagonal specular reflection */
+    .finish-glossy::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(
+        130deg,
+        rgba(255, 255, 255, 0.34) 0%,
+        rgba(255, 255, 255, 0.08) 28%,
+        rgba(255, 255, 255, 0) 48%,
+        rgba(255, 255, 255, 0.14) 72%,
+        rgba(255, 255, 255, 0) 100%
+      );
+    }
+
+    /* Matte micro-grain softness */
+    .finish-matte::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(circle at 20% 20%, rgba(255,255,255,0.06), rgba(0,0,0,0.03));
+    }
+
+    /* 2x2 Laid Grout Grid Overlay Preview */
+    .grout-grid-2x2 {
+      position: relative;
+    }
+    .grout-grid-2x2::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+      background-image:
+        linear-gradient(to right, rgba(190, 188, 182, 0.92) 2px, transparent 2px),
+        linear-gradient(to bottom, rgba(190, 188, 182, 0.92) 2px, transparent 2px);
+      background-size: 50% 50%;
+      background-position: center center;
+      box-shadow: inset 0 0 0 3px rgba(190, 188, 182, 0.92);
+    }
+
+    /* Texture 1: Calacatta White Marble */
+    .tex-marble-white {
+      background-color: #F6F5F2;
+      background-image:
+        linear-gradient(125deg, transparent 18%, rgba(168,162,154,0.22) 20%, rgba(168,162,154,0.05) 23%, transparent 25%),
+        linear-gradient(142deg, transparent 52%, rgba(145,138,128,0.25) 53.5%, rgba(195,180,150,0.12) 55%, transparent 57%),
+        linear-gradient(110deg, transparent 70%, rgba(150,146,140,0.18) 71%, transparent 74%),
+        radial-gradient(ellipse at 30% 40%, rgba(255,255,255,0.9), rgba(235,233,228,0.45));
+    }
+
+    /* Texture 2: Warm Beige Travertine Marble */
+    .tex-marble-beige {
+      background-color: #E7DCCB;
+      background-image:
+        repeating-linear-gradient(95deg, rgba(175,152,122,0.10) 0px, rgba(175,152,122,0.10) 14px, transparent 14px, transparent 36px),
+        linear-gradient(120deg, transparent 25%, rgba(140,115,85,0.20) 27%, transparent 30%),
+        linear-gradient(135deg, transparent 60%, rgba(255,248,236,0.40) 62%, transparent 66%);
+    }
+
+    /* Texture 3: Matte Architectural Concrete Grey */
+    .tex-concrete-grey {
+      background-color: #B9B8B4;
+      background-image:
+        radial-gradient(rgba(80,80,78,0.16) 1px, transparent 0),
+        radial-gradient(rgba(255,255,255,0.22) 1px, transparent 0),
+        radial-gradient(ellipse at 70% 30%, rgba(255,255,255,0.14), rgba(65,65,62,0.12));
+      background-size: 10px 10px, 14px 14px, 100% 100%;
+      background-position: 0 0, 5px 6px, 0 0;
+    }
+
+    /* Texture 4: Natural Oak Wood Plank */
+    .tex-wood-oak {
+      background-color: #B68A5C;
+      background-image:
+        repeating-linear-gradient(
+          0deg,
+          rgba(96, 63, 33, 0.14) 0px,
+          rgba(96, 63, 33, 0.14) 2px,
+          rgba(218, 178, 130, 0.12) 2px,
+          rgba(218, 178, 130, 0.12) 8px,
+          rgba(78, 50, 24, 0.08) 8px,
+          rgba(78, 50, 24, 0.08) 12px
+        ),
+        linear-gradient(90deg, rgba(66,40,18,0.18), transparent 20%, rgba(255,235,205,0.12) 55%, rgba(66,40,18,0.14));
+    }
+
+    /* Texture 5: Dark Walnut Wood Plank */
+    .tex-wood-walnut {
+      background-color: #6B4932;
+      background-image:
+        repeating-linear-gradient(
+          0deg,
+          rgba(40, 22, 12, 0.25) 0px,
+          rgba(40, 22, 12, 0.25) 2px,
+          rgba(138, 96, 66, 0.12) 2px,
+          rgba(138, 96, 66, 0.12) 10px
+        ),
+        linear-gradient(90deg, rgba(30,18,10,0.28), transparent 35%, rgba(180,130,90,0.12) 70%, rgba(30,18,10,0.22));
+    }
+
+    /* Texture 6: Rustic Terracotta Stone */
+    .tex-terracotta {
+      background-color: #B86B4B;
+      background-image:
+        radial-gradient(rgba(82,36,20,0.20) 1.2px, transparent 0),
+        radial-gradient(rgba(245,200,175,0.18) 1.2px, transparent 0),
+        linear-gradient(135deg, rgba(255,220,200,0.12), rgba(105,45,24,0.24));
+      background-size: 16px 16px, 22px 22px, 100% 100%;
+      background-position: 0 0, 7px 9px, 0 0;
+    }
+
+    /* Texture 7: Ceramic Subway Tile (Kitchen) */
+    .tex-subway-white {
+      background-color: #F4F5F6;
+      background-image:
+        linear-gradient(to bottom, #D7D9DC 2px, transparent 2px),
+        linear-gradient(to right, #D7D9DC 2px, transparent 2px),
+        linear-gradient(to right, #D7D9DC 2px, transparent 2px);
+      background-size: 100% 28px, 64px 56px, 64px 56px;
+      background-position: 0 0, 0 0, 32px 28px;
+    }
+
+    /* Texture 8: Dark Galaxy Granite Speckles */
+    .tex-granite-dark {
+      background-color: #27282B;
+      background-image:
+        radial-gradient(rgba(220,224,230,0.55) 1px, transparent 0),
+        radial-gradient(rgba(160,165,175,0.40) 1.2px, transparent 0),
+        radial-gradient(rgba(255,248,220,0.35) 0.9px, transparent 0),
+        linear-gradient(140deg, #1E1F22, #323438);
+      background-size: 19px 19px, 27px 27px, 31px 31px, 100% 100%;
+      background-position: 0 0, 9px 11px, 4px 17px, 0 0;
+    }
+
+    /* Texture 9: Fluted Linear Wall Tile */
+    .tex-fluted-sand {
+      background-color: #DDD7CE;
+      background-image: repeating-linear-gradient(
+        90deg,
+        #E8E3DC 0px,
+        #E8E3DC 8px,
+        #CBC3B7 8px,
+        #CBC3B7 12px
+      );
+    }
+
+    /* Texture 10: Heavy-Duty Outdoor Punch Tile */
+    .tex-parking-punch {
+      background-color: #7D7E7A;
+      background-image:
+        radial-gradient(circle, #5F605C 2.2px, transparent 2.6px),
+        linear-gradient(to right, rgba(60,60,58,0.28) 2px, transparent 2px),
+        linear-gradient(to bottom, rgba(60,60,58,0.28) 2px, transparent 2px);
+      background-size: 14px 14px, 50% 50%, 50% 50%;
+      background-position: 0 0, 0 0, 0 0;
+    }
+
+    /* =====================================================================
+       PRINT STYLES — Clean PDF Estimate Export via window.print()
+       ===================================================================== */
+    @media print {
+      body * {
+        visibility: hidden !important;
+      }
+      #receipt-printable, #receipt-printable * {
+        visibility: visible !important;
+      }
+      #receipt-printable {
+        position: fixed !important;
+        left: 0 !important;
+        top: 0 !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 24px !important;
+        background: #FFFFFF !important;
+        border: none !important;
+        box-shadow: none !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-white text-neutral-900 antialiased selection:bg-black selection:text-white">
+
+  <!-- =====================================================================
+       HEADER — Sticky, minimal, mobile-first
+       ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-line">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Brand / Shop Name -->
+      <a href="#catalog" class="flex items-center gap-2.5 min-w-0">
+        <div class="w-8 h-8 rounded-lg bg-black text-white flex items-center justify-center shrink-0">
+          <!-- Minimal geometric tile mark -->
+          <svg class="w-4 h-4" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5">
+            <rect x="1.5" y="1.5" width="5.5" height="5.5" rx="0.8"/>
+            <rect x="9" y="1.5" width="5.5" height="5.5" rx="0.8"/>
+            <rect x="1.5" y="9" width="5.5" height="5.5" rx="0.8"/>
+            <rect x="9" y="9" width="5.5" height="5.5" rx="0.8"/>
+          </svg>
+        </div>
+        <div class="truncate">
+          <div id="header-shop-name" class="text-sm sm:text-base font-semibold tracking-tight text-neutral-900 leading-tight truncate">
+            Chandrapur Tile House
+          </div>
+          <div id="header-tagline" class="hidden sm:block text-[11px] text-neutral-500 leading-tight truncate">
+            Quality Tiles &amp; Granite in Chandrapur
+          </div>
+        </div>
+      </a>
+
+      <!-- Actions: Owner Demo + Cart -->
+      <div class="flex items-center gap-2 shrink-0">
+        <button
+          id="open-owner-btn"
+          type="button"
+          class="px-3 py-2 text-xs sm:text-sm font-medium text-neutral-700 bg-surface hover:bg-neutral-200/70 border border-line rounded-lg transition-colors"
+        >
+          Owner Demo
+        </button>
+
+        <button
+          id="open-cart-btn"
+          type="button"
+          class="relative flex items-center gap-2 px-3.5 py-2 text-xs sm:text-sm font-medium bg-black text-white hover:bg-neutral-800 rounded-lg transition-colors"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <path d="M16 10a4 4 0 0 1-8 0"/>
+          </svg>
+          <span class="hidden sm:inline">Cart</span>
+          <span
+            id="cart-count-badge"
+            class="min-w-[18px] h-[18px] px-1 inline-flex items-center justify-center rounded-full bg-white text-black text-[11px] font-semibold"
+          >0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       COMPACT HERO STRIP — Architectural minimalist value prop
+       ===================================================================== -->
+  <section class="bg-surface border-b border-line">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-12">
+      <div class="max-w-2xl">
+        <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-white border border-line text-[11px] font-medium text-neutral-600 mb-4">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+          Chandrapur Showroom • Phase 1 Starter
+        </div>
+        <h1 class="text-2xl sm:text-4xl font-semibold tracking-tight text-neutral-900 leading-[1.15]">
+          Shop Floor, Wall &amp; Parking Tiles in Chandrapur
+        </h1>
+        <p class="mt-3 text-sm sm:text-base text-neutral-600 leading-relaxed">
+          Calculate exact boxes with 10% wastage buffer, preview laid grout grids, and send your complete estimate directly on WhatsApp.
+        </p>
+        <div class="mt-6 flex flex-wrap items-center gap-3">
+          <a
+            href="#catalog"
+            class="px-5 py-2.5 text-sm font-medium bg-black text-white rounded-lg hover:bg-neutral-800 transition-colors"
+          >
+            Browse Tile Catalog
+          </a>
+          <button
+            id="open-quick-calc-btn"
+            type="button"
+            class="px-5 py-2.5 text-sm font-medium bg-white text-neutral-900 border border-line rounded-lg hover:bg-neutral-100 transition-colors flex items-center gap-2"
+          >
+            <svg class="w-4 h-4 text-neutral-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="4" y="2" width="16" height="20" rx="2"/>
+              <line x1="8" y1="6" x2="16" y2="6"/>
+              <line x1="8" y1="10" x2="8" y2="10.01"/>
+              <line x1="12" y1="10" x2="12" y2="10.01"/>
+              <line x1="16" y1="10" x2="16" y2="10.01"/>
+              <line x1="8" y1="14" x2="8" y2="14.01"/>
+              <line x1="12" y1="14" x2="12" y2="14.01"/>
+              <line x1="16" y1="14" x2="16" y2="14.01"/>
+              <line x1="8" y1="18" x2="12" y2="18"/>
+              <line x1="16" y1="18" x2="16" y2="18.01"/>
+            </svg>
+            Quick Box Calculator
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Trust Strip -->
+    <div class="border-t border-line bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-neutral-600 font-medium">
+        <span>Same-Day Chandrapur Pickup</span>
+        <span class="hidden sm:inline text-neutral-300">•</span>
+        <span>Local Tempo Delivery</span>
+        <span class="hidden sm:inline text-neutral-300">•</span>
+        <span id="trust-free-delivery">Free Delivery Above ₹15,000</span>
+        <span class="hidden sm:inline text-neutral-300">•</span>
+        <span id="trust-token-option">25% Token Option</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       CATALOG & SMART FILTERS
+       ===================================================================== -->
+  <main id="catalog" class="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
+    <!-- Toolbar: Search + Room Pills + Compact Dropdowns -->
+    <div class="space-y-4 mb-6">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <!-- Search Input -->
+        <div class="relative flex-1 max-w-md">
+          <svg class="w-4 h-4 text-neutral-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          <input
+            id="search-input"
+            type="text"
+            placeholder="Search by tile name, brand, or color..."
+            class="w-full pl-10 pr-4 py-2.5 text-sm bg-surface border border-line rounded-lg focus:outline-none focus:bg-white focus:border-neutral-900 transition-colors"
+          />
+        </div>
+
+        <!-- Dropdown Filters -->
+        <div class="grid grid-cols-3 sm:flex items-center gap-2">
+          <select
+            id="filter-size"
+            aria-label="Filter by size"
+            class="px-3 py-2.5 text-xs sm:text-sm bg-white border border-line rounded-lg focus:outline-none focus:border-neutral-900"
+          >
+            <option value="all">All Sizes</option>
+            <option value="2x2 ft">2×2 ft</option>
+            <option value="2x4 ft">2×4 ft</option>
+            <option value="1x1.5 ft">1×1.5 ft</option>
+            <option value="1x4 ft">1×4 ft</option>
+          </select>
+
+          <select
+            id="filter-finish"
+            aria-label="Filter by finish"
+            class="px-3 py-2.5 text-xs sm:text-sm bg-white border border-line rounded-lg focus:outline-none focus:border-neutral-900"
+          >
+            <option value="all">All Finishes</option>
+            <option value="Glossy">Glossy</option>
+            <option value="Matte">Matte</option>
+            <option value="Wooden">Wooden</option>
+            <option value="Rustic">Rustic</option>
+          </select>
+
+          <select
+            id="filter-sort"
+            aria-label="Sort tiles"
+            class="px-3 py-2.5 text-xs sm:text-sm bg-white border border-line rounded-lg focus:outline-none focus:border-neutral-900"
+          >
+            <option value="default">Sort: Featured</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Horizontal Room Type Pills -->
+      <div class="flex items-center justify-between gap-4">
+        <div id="room-pills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+          <!-- Populated dynamically -->
+        </div>
+        <span id="catalog-count" class="hidden sm:inline text-xs text-neutral-500 shrink-0 font-medium"></span>
+      </div>
+    </div>
+
+    <!-- Product Grid -->
+    <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+      <!-- Populated dynamically -->
+    </div>
+
+    <!-- Empty State -->
+    <div id="catalog-empty" class="hidden py-16 text-center border border-dashed border-line rounded-xl bg-surface">
+      <p class="text-sm font-medium text-neutral-800">No tiles match your current filters.</p>
+      <p class="text-xs text-neutral-500 mt-1">Try clearing your search or selecting "All Rooms".</p>
+      <button
+        id="clear-filters-btn"
+        type="button"
+        class="mt-4 px-4 py-2 text-xs font-medium bg-black text-white rounded-lg hover:bg-neutral-800"
+      >
+        Reset Filters
+      </button>
+    </div>
+  </main>
+
+  <!-- =====================================================================
+       FOOTER — Address, Demo Data Note & Phase 2 Add-ons
+       ===================================================================== -->
+  <footer class="border-t border-line bg-surface mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10 grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div>
+        <div id="footer-shop-name" class="text-sm font-semibold text-neutral-900">Chandrapur Tile House</div>
+        <p id="footer-address" class="text-xs text-neutral-600 mt-2 leading-relaxed">
+          Tadoba Road, Near Civil Lines, Chandrapur, Maharashtra 442401
+        </p>
+        <p class="text-xs text-neutral-500 mt-2">
+          Demo Mode: Brand names, prices, and stock are sample data editable in <code class="px-1 py-0.5 bg-white border border-line rounded">SHOP_CONFIG</code> or via Owner Demo.
+        </p>
+      </div>
+
+      <div>
+        <div class="text-xs font-semibold uppercase tracking-wider text-neutral-500">Phase 1 Ready</div>
+        <ul class="mt-2.5 space-y-1.5 text-xs text-neutral-700">
+          <li>• Smart Sq. Ft. to Box Calculator</li>
+          <li>• 2×2 Laid Tile &amp; Grout Preview</li>
+          <li>• Instant WhatsApp Ordering &amp; Bulk Quote</li>
+          <li>• Printable PDF Estimate Receipt</li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="text-xs font-semibold uppercase tracking-wider text-neutral-500">Phase 2 Add-Ons (Plug &amp; Play)</div>
+        <ul class="mt-2.5 space-y-1.5 text-xs text-neutral-600">
+          <li>• Razorpay UPI / Card Payment Gateway</li>
+          <li>• Cloud Database (Supabase / Firebase)</li>
+          <li>• Automated GST Invoice PDF</li>
+          <li>• SMS/Email Order Alerts &amp; Local Google SEO</li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-line py-4 text-center text-[11px] text-neutral-500">
+      © <span id="footer-year"></span> <span id="footer-copy-name">Chandrapur Tile House</span>. All rights reserved.
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       PRODUCT DETAIL MODAL + SQ. FT. TO BOX CALCULATOR
+       ===================================================================== -->
+  <div id="product-modal" class="hidden fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/50 backdrop-blur-[2px]">
+    <div class="relative w-full max-w-4xl bg-white rounded-t-2xl sm:rounded-2xl shadow-2xl max-h-[92vh] overflow-y-auto border border-line">
+      <!-- Close Button -->
+      <button
+        id="close-product-modal"
+        type="button"
+        aria-label="Close product modal"
+        class="absolute top-3.5 right-3.5 z-10 w-9 h-9 rounded-full bg-white/90 border border-line flex items-center justify-center text-neutral-700 hover:bg-neutral-100"
+      >
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+
+      <div class="grid grid-cols-1 md:grid-cols-2">
+        <!-- Left: Interactive Tile Swatch & 2x2 Grid Toggle -->
+        <div class="p-5 sm:p-6 bg-surface md:border-r border-line flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span id="pm-brand-badge" class="text-[11px] font-medium px-2.5 py-1 rounded-full bg-white border border-line text-neutral-700"></span>
+              <div class="inline-flex rounded-lg bg-white border border-line p-0.5 text-[11px] font-medium">
+                <button id="toggle-single-view" type="button" class="px-2.5 py-1 rounded-md bg-black text-white transition-colors">
+                  Tile View
+                </button>
+                <button id="toggle-grid-view" type="button" class="px-2.5 py-1 rounded-md text-neutral-600 hover:text-black transition-colors">
+                  2×2 Grout Grid
+                </button>
+              </div>
+            </div>
+            <div id="pm-swatch" class="tile-swatch w-full aspect-square rounded-xl border border-line shadow-inner transition-all"></div>
+          </div>
+          <div class="mt-4 flex flex-wrap items-center justify-between gap-2 text-xs text-neutral-600">
+            <span id="pm-specs-line"></span>
+            <span id="pm-stock-badge" class="px-2 py-0.5 rounded-full text-[11px] font-medium"></span>
+          </div>
+        </div>
+
+        <!-- Right: Product Info + Sq. Ft. to Box Calculator -->
+        <div class="p-5 sm:p-6 flex flex-col justify-between">
+          <div>
+            <h2 id="pm-name" class="text-xl font-semibold tracking-tight text-neutral-900 pr-8"></h2>
+            <div class="mt-2 flex items-baseline gap-3">
+              <span id="pm-price-sqft" class="text-lg font-semibold text-neutral-900"></span>
+              <span id="pm-price-box" class="text-xs text-neutral-500"></span>
+            </div>
+
+            <!-- Calculator Tabs -->
+            <div class="mt-5 p-1 bg-surface border border-line rounded-lg grid grid-cols-2 gap-1 text-xs font-medium">
+              <button id="calc-tab-lw" type="button" class="py-2 rounded-md bg-white text-black shadow-sm border border-line/60 transition-all">
+                By Room Size (L × W)
+              </button>
+              <button id="calc-tab-area" type="button" class="py-2 rounded-md text-neutral-600 hover:text-black transition-all">
+                By Total Sq. Ft.
+              </button>
+            </div>
+
+            <!-- Inputs: Length x Width -->
+            <div id="calc-panel-lw" class="mt-4 grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-medium text-neutral-600 mb-1">Length (ft)</label>
+                <input id="calc-length" type="number" min="1" step="0.5" value="12" class="w-full px-3 py-2 text-sm bg-white border border-line rounded-lg focus:outline-none focus:border-black" />
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-neutral-600 mb-1">Width (ft)</label>
+                <input id="calc-width" type="number" min="1" step="0.5" value="10" class="w-full px-3 py-2 text-sm bg-white border border-line rounded-lg focus:outline-none focus:border-black" />
+              </div>
+            </div>
+
+            <!-- Inputs: Total Area -->
+            <div id="calc-panel-area" class="hidden mt-4">
+              <label class="block text-xs font-medium text-neutral-600 mb-1">Total Area (sq. ft.)</label>
+              <input id="calc-area" type="number" min="1" step="1" value="120" class="w-full px-3 py-2 text-sm bg-white border border-line rounded-lg focus:outline-none focus:border-black" />
+            </div>
+
+            <!-- Wastage Buffer Checkbox -->
+            <label class="mt-3 flex items-center gap-2 text-xs text-neutral-700 cursor-pointer select-none">
+              <input id="calc-wastage" type="checkbox" checked class="w-4 h-4 rounded border-neutral-300 accent-black" />
+              <span>Add 10% wastage buffer <span class="text-neutral-400">(recommended for cuts &amp; corners)</span></span>
+            </label>
+
+            <!-- Live Calculation Output Box -->
+            <div class="mt-4 p-4 rounded-xl bg-surface border border-line space-y-2">
+              <div class="flex justify-between text-xs text-neutral-600">
+                <span>Covered area needed</span>
+                <span id="calc-out-needed" class="font-medium text-neutral-900">132 sq. ft.</span>
+              </div>
+              <div class="flex justify-between text-xs text-neutral-600">
+                <span>Exact boxes needed</span>
+                <span id="calc-out-boxes" class="font-semibold text-neutral-900">9 boxes</span>
+              </div>
+              <div class="flex justify-between text-xs text-neutral-600">
+                <span>Total box coverage</span>
+                <span id="calc-out-coverage" class="font-medium text-neutral-900">144 sq. ft.</span>
+              </div>
+              <div class="pt-2 border-t border-line flex justify-between items-baseline">
+                <span class="text-xs font-medium text-neutral-700">Total Estimate</span>
+                <span id="calc-out-total" class="text-lg font-semibold text-neutral-900">₹0</span>
+              </div>
+            </div>
+
+            <!-- Manual Box Override Stepper -->
+            <div class="mt-4 flex items-center justify-between">
+              <span class="text-xs font-medium text-neutral-700">Order Quantity (Boxes)</span>
+              <div class="inline-flex items-center border border-line rounded-lg bg-white">
+                <button id="pm-qty-minus" type="button" class="w-9 h-9 flex items-center justify-center text-neutral-700 hover:bg-surface rounded-l-lg">−</button>
+                <input id="pm-qty-input" type="number" min="1" value="1" class="w-12 text-center text-sm font-semibold focus:outline-none" />
+                <button id="pm-qty-plus" type="button" class="w-9 h-9 flex items-center justify-center text-neutral-700 hover:bg-surface rounded-r-lg">+</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Actions -->
+          <div class="mt-6 space-y-2.5">
+            <button
+              id="pm-add-cart-btn"
+              type="button"
+              class="w-full py-3 px-4 text-sm font-medium bg-black text-white rounded-lg hover:bg-neutral-800 transition-colors"
+            >
+              Add to Cart
+            </button>
+            <a
+              id="pm-whatsapp-quote"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="w-full py-2.5 px-4 text-sm font-medium bg-white text-neutral-900 border border-line rounded-lg hover:bg-surface transition-colors flex items-center justify-center gap-2"
+            >
+              <svg class="w-4 h-4 text-emerald-600" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.79 14.12c-.24.68-1.42 1.3-1.95 1.38-.5.07-1.12.1-1.81-.12-.42-.13-.95-.31-1.64-.61-2.89-1.25-4.77-4.16-4.91-4.35-.14-.19-1.17-1.56-1.17-2.97 0-1.41.74-2.1 1-2.39.26-.29.57-.36.76-.36.19 0 .38 0 .55.01.18.01.42-.07.65.49.24.57.81 1.98.88 2.12.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.12.59.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.38-.24.64-.14.26.1 1.67.79 1.95.93.29.14.48.21.55.33.07.12.07.69-.17 1.37z"/>
+              </svg>
+              Bulk Quote on WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       STANDALONE QUICK BOX CALCULATOR MODAL
+       ===================================================================== -->
+  <div id="quick-calc-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-[2px]">
+    <div class="relative w-full max-w-md bg-white rounded-2xl shadow-2xl border border-line p-6">
+      <button id="close-quick-calc" type="button" aria-label="Close calculator" class="absolute top-4 right-4 w-8 h-8 rounded-full border border-line flex items-center justify-center text-neutral-600 hover:bg-surface">
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+      <h3 class="text-lg font-semibold text-neutral-900">Quick Box Calculator</h3>
+      <p class="text-xs text-neutral-500 mt-1">Estimate boxes needed for any room before picking a tile.</p>
+
+      <div class="mt-4 grid grid-cols-2 gap-3">
+        <div>
+          <label class="block text-xs font-medium text-neutral-600 mb-1">Length (ft)</label>
+          <input id="qc-length" type="number" min="1" value="12" class="w-full px-3 py-2 text-sm border border-line rounded-lg" />
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-neutral-600 mb-1">Width (ft)</label>
+          <input id="qc-width" type="number" min="1" value="10" class="w-full px-3 py-2 text-sm border border-line rounded-lg" />
+        </div>
+      </div>
+      <div class="mt-3">
+        <label class="block text-xs font-medium text-neutral-600 mb-1">Tile Coverage per Box (sq. ft./box)</label>
+        <select id="qc-coverage" class="w-full px-3 py-2 text-sm border border-line rounded-lg bg-white">
+          <option value="16">16 sq. ft. / box (Standard 2×2 or 2×4 ft)</option>
+          <option value="12">12 sq. ft. / box (Wooden 1×4 ft)</option>
+          <option value="9">9 sq. ft. / box (Wall 1×1.5 ft)</option>
+        </select>
+      </div>
+      <label class="mt-3 flex items-center gap-2 text-xs text-neutral-700 cursor-pointer">
+        <input id="qc-wastage" type="checkbox" checked class="w-4 h-4 accent-black" />
+        Include 10% wastage buffer
+      </label>
+
+      <div class="mt-4 p-4 bg-surface border border-line rounded-xl space-y-1.5 text-sm">
+        <div class="flex justify-between text-neutral-600">
+          <span>Area needed:</span>
+          <span id="qc-out-area" class="font-medium text-neutral-900">132 sq. ft.</span>
+        </div>
+        <div class="flex justify-between text-neutral-900 font-semibold text-base">
+          <span>Boxes to order:</span>
+          <span id="qc-out-boxes">9 boxes</span>
+        </div>
+      </div>
+
+      <button id="qc-browse-btn" type="button" class="mt-4 w-full py-2.5 text-sm font-medium bg-black text-white rounded-lg hover:bg-neutral-800">
+        Browse Tiles
+      </button>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       CART & CHECKOUT SLIDE-OVER DRAWER
+       ===================================================================== -->
+  <div id="cart-drawer" class="hidden fixed inset-0 z-50 flex justify-end bg-black/50 backdrop-blur-[2px]">
+    <div class="w-full max-w-md bg-white h-full shadow-2xl flex flex-col border-l border-line">
+      <!-- Drawer Header -->
+      <div class="px-5 py-4 border-b border-line flex items-center justify-between">
+        <div>
+          <h2 class="text-base font-semibold text-neutral-900">Your Cart &amp; Estimate</h2>
+          <p class="text-[11px] text-neutral-500">Zero online payment required — Order on WhatsApp</p>
+        </div>
+        <button id="close-cart-btn" type="button" aria-label="Close cart" class="w-8 h-8 rounded-full border border-line flex items-center justify-center text-neutral-600 hover:bg-surface">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <!-- Scrollable Body -->
+      <div class="flex-1 overflow-y-auto p-5 space-y-5">
+        <!-- Empty Cart State -->
+        <div id="cart-empty" class="hidden py-12 text-center">
+          <p class="text-sm font-medium text-neutral-800">Your cart is empty</p>
+          <p class="text-xs text-neutral-500 mt-1">Select a tile and use the box calculator to add items.</p>
+        </div>
+
+        <!-- Cart Items Container -->
+        <div id="cart-items" class="space-y-3"></div>
+
+        <!-- Checkout Section (hidden when cart empty) -->
+        <div id="cart-checkout-section" class="space-y-5 pt-4 border-t border-line">
+          <!-- Free Delivery Nudge -->
+          <div id="delivery-nudge" class="hidden p-3 rounded-lg bg-amber-50 border border-amber-200 text-xs text-amber-900 font-medium"></div>
+
+          <!-- Fulfillment Selector -->
+          <div>
+            <div class="text-xs font-semibold text-neutral-900 mb-2">Fulfillment Option</div>
+            <div class="space-y-2">
+              <label class="flex items-start gap-3 p-3 rounded-xl border border-line cursor-pointer hover:bg-surface transition-colors has-[:checked]:border-black has-[:checked]:bg-surface">
+                <input type="radio" name="fulfillment" value="pickup" checked class="mt-0.5 accent-black" />
+                <div class="text-xs flex-1">
+                  <div class="font-medium text-neutral-900">Showroom Pickup (Chandrapur) — Free</div>
+                  <div class="text-neutral-500 mt-0.5">Same-day pickup at Tadoba Road showroom.</div>
+                </div>
+              </label>
+              <label class="flex items-start gap-3 p-3 rounded-xl border border-line cursor-pointer hover:bg-surface transition-colors has-[:checked]:border-black has-[:checked]:bg-surface">
+                <input type="radio" name="fulfillment" value="delivery" class="mt-0.5 accent-black" />
+                <div class="text-xs flex-1">
+                  <div class="font-medium text-neutral-900" id="delivery-radio-label">Local Tempo Delivery (Chandrapur) — ₹500</div>
+                  <div class="text-neutral-500 mt-0.5" id="delivery-radio-sub">Free delivery on orders above ₹15,000.</div>
+                </div>
+              </label>
+            </div>
+          </div>
+
+          <!-- Customer Details Form -->
+          <form id="checkout-form" class="space-y-3" novalidate>
+            <div class="text-xs font-semibold text-neutral-900">Customer Details</div>
+            <div>
+              <input id="co-name" type="text" placeholder="Full Name *" class="w-full px-3 py-2.5 text-sm border border-line rounded-lg focus:outline-none focus:border-black" />
+            </div>
+            <div>
+              <input id="co-phone" type="tel" maxlength="10" placeholder="10-digit Mobile Number *" class="w-full px-3 py-2.5 text-sm border border-line rounded-lg focus:outline-none focus:border-black" />
+            </div>
+            <div>
+              <select id="co-locality" class="w-full px-3 py-2.5 text-sm border border-line rounded-lg bg-white focus:outline-none focus:border-black">
+                <option value="Civil Lines">Civil Lines, Chandrapur</option>
+                <option value="Ramnagar">Ramnagar</option>
+                <option value="Tukum">Tukum</option>
+                <option value="Tadoba Road">Tadoba Road</option>
+                <option value="Ghugus Road">Ghugus Road</option>
+                <option value="Jatpura">Jatpura</option>
+                <option value="Datala">Datala</option>
+                <option value="Other">Other Chandrapur Area</option>
+              </select>
+            </div>
+            <div>
+              <input id="co-note" type="text" placeholder="Landmark / Address note (optional)" class="w-full px-3 py-2.5 text-sm border border-line rounded-lg focus:outline-none focus:border-black" />
+            </div>
+
+            <!-- Payment Preference -->
+            <div class="pt-1">
+              <div class="text-xs font-semibold text-neutral-900 mb-2">Payment Preference</div>
+              <div class="space-y-2">
+                <label class="flex items-start gap-3 p-3 rounded-xl border border-line cursor-pointer has-[:checked]:border-black has-[:checked]:bg-surface">
+                  <input type="radio" name="paymentMode" value="cod" checked class="mt-0.5 accent-black" />
+                  <div class="text-xs">
+                    <div class="font-medium text-neutral-900">Pay at Showroom / On Delivery</div>
+                    <div class="text-neutral-500">Zero advance. Pay after checking material.</div>
+                  </div>
+                </label>
+                <label class="flex items-start gap-3 p-3 rounded-xl border border-line cursor-pointer has-[:checked]:border-black has-[:checked]:bg-surface">
+                  <input type="radio" name="paymentMode" value="token" class="mt-0.5 accent-black" />
+                  <div class="text-xs">
+                    <div class="font-medium text-neutral-900">25% Token Advance via UPI</div>
+                    <div id="token-breakdown" class="text-neutral-600 mt-0.5">Reserve stock with 25% token.</div>
+                  </div>
+                </label>
+              </div>
+            </div>
+
+            <!-- Inline Error Feedback -->
+            <div id="checkout-error" class="hidden p-2.5 rounded-lg bg-red-50 border border-red-200 text-xs text-red-700 font-medium"></div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Sticky Drawer Footer -->
+      <div id="cart-footer" class="hidden p-5 border-t border-line bg-surface space-y-2.5">
+        <div class="space-y-1 text-xs text-neutral-600">
+          <div class="flex justify-between">
+            <span>Subtotal (<span id="cart-total-boxes">0</span> boxes)</span>
+            <span id="cart-subtotal" class="font-medium text-neutral-900">₹0</span>
+          </div>
+          <div class="flex justify-between">
+            <span>Delivery</span>
+            <span id="cart-delivery-fee" class="font-medium text-neutral-900">Free</span>
+          </div>
+          <div class="flex justify-between text-sm font-semibold text-neutral-900 pt-1.5 border-t border-line">
+            <span>Total Estimate</span>
+            <span id="cart-grand-total">₹0</span>
+          </div>
+        </div>
+        <button id="confirm-order-btn" type="button" class="w-full py-3 text-sm font-medium bg-black text-white rounded-lg hover:bg-neutral-800 transition-colors">
+          Confirm Order
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       ORDER RECEIPT / PRINTABLE ESTIMATE MODAL
+       ===================================================================== -->
+  <div id="receipt-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-[2px]">
+    <div id="receipt-printable" class="w-full max-w-lg bg-white rounded-2xl shadow-2xl border border-line max-h-[90vh] overflow-y-auto p-6">
+      <div class="flex items-start justify-between border-b border-line pb-4">
+        <div>
+          <div class="text-xs font-semibold uppercase tracking-wider text-emerald-700">Order Confirmed</div>
+          <h3 id="rec-shop-name" class="text-lg font-semibold text-neutral-900 mt-0.5">Chandrapur Tile House</h3>
+          <p id="rec-address" class="text-[11px] text-neutral-500 mt-0.5"></p>
+        </div>
+        <div class="text-right">
+          <div class="text-[11px] text-neutral-500">Order ID</div>
+          <div id="rec-order-id" class="text-sm font-semibold text-neutral-900"></div>
+          <div id="rec-date" class="text-[11px] text-neutral-500 mt-0.5"></div>
+        </div>
+      </div>
+
+      <div class="py-4 border-b border-line grid grid-cols-2 gap-3 text-xs">
+        <div>
+          <div class="text-neutral-500">Customer</div>
+          <div id="rec-cust-name" class="font-medium text-neutral-900 mt-0.5"></div>
+          <div id="rec-cust-phone" class="text-neutral-600"></div>
+        </div>
+        <div>
+          <div class="text-neutral-500">Fulfillment</div>
+          <div id="rec-fulfillment" class="font-medium text-neutral-900 mt-0.5"></div>
+          <div id="rec-locality" class="text-neutral-600"></div>
+        </div>
+      </div>
+
+      <div class="py-4 border-b border-line">
+        <div class="text-xs font-semibold text-neutral-900 mb-2">Items</div>
+        <div id="rec-items" class="space-y-2 text-xs"></div>
+      </div>
+
+      <div class="py-4 space-y-1.5 text-xs">
+        <div class="flex justify-between text-neutral-600">
+          <span>Subtotal</span>
+          <span id="rec-subtotal"></span>
+        </div>
+        <div class="flex justify-between text-neutral-600">
+          <span>Delivery</span>
+          <span id="rec-delivery"></span>
+        </div>
+        <div class="flex justify-between text-sm font-semibold text-neutral-900 pt-2 border-t border-line">
+          <span>Total Estimate</span>
+          <span id="rec-total"></span>
+        </div>
+        <div id="rec-payment-summary" class="mt-2 p-2.5 rounded-lg bg-surface border border-line text-[11px] text-neutral-700"></div>
+      </div>
+
+      <div class="no-print mt-2 space-y-2.5">
+        <a
+          id="rec-whatsapp-btn"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="w-full py-3 px-4 text-sm font-medium bg-emerald-600 text-white rounded-lg hover:bg-emerald-700 transition-colors flex items-center justify-center gap-2"
+        >
+          Send Order on WhatsApp
+        </a>
+        <div class="grid grid-cols-2 gap-2.5">
+          <button id="rec-print-btn" type="button" class="py-2.5 text-xs font-medium bg-white text-neutral-900 border border-line rounded-lg hover:bg-surface">
+            Print / Save PDF
+          </button>
+          <button id="rec-close-btn" type="button" class="py-2.5 text-xs font-medium bg-black text-white rounded-lg hover:bg-neutral-800">
+            Done
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       OWNER DEMO PANEL (Slide-over / Modal)
+       Inventory Manager + Orders Tracker persisted in localStorage
+       ===================================================================== -->
+  <div id="owner-modal" class="hidden fixed inset-0 z-50 flex justify-end bg-black/50 backdrop-blur-[2px]">
+    <div class="w-full max-w-2xl bg-white h-full shadow-2xl flex flex-col border-l border-line">
+      <!-- Header -->
+      <div class="px-5 py-4 border-b border-line flex items-center justify-between bg-surface">
+        <div>
+          <div class="flex items-center gap-2">
+            <h2 class="text-base font-semibold text-neutral-900">Owner Demo Panel</h2>
+            <span class="px-2 py-0.5 text-[10px] font-medium bg-amber-100 text-amber-800 rounded-full">Demo Mode — Saves in Browser</span>
+          </div>
+          <p class="text-[11px] text-neutral-500 mt-0.5">Manage prices, stock status, new tiles &amp; WhatsApp orders.</p>
+        </div>
+        <button id="close-owner-btn" type="button" aria-label="Close owner panel" class="w-8 h-8 rounded-full bg-white border border-line flex items-center justify-center text-neutral-600 hover:bg-neutral-100">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <!-- Tabs -->
+      <div class="px-5 pt-3 border-b border-line flex items-center justify-between gap-2">
+        <div class="flex gap-4 text-xs sm:text-sm font-medium">
+          <button id="owner-tab-inv" type="button" class="pb-2.5 border-b-2 border-black text-black">Inventory</button>
+          <button id="owner-tab-orders" type="button" class="pb-2.5 border-b-2 border-transparent text-neutral-500 hover:text-black">Orders (<span id="owner-orders-count">0</span>)</button>
+        </div>
+        <button id="reset-demo-btn" type="button" class="mb-2 px-2.5 py-1 text-[11px] font-medium text-red-600 bg-red-50 hover:bg-red-100 rounded-md">
+          Reset Demo Data
+        </button>
+      </div>
+
+      <!-- Body -->
+      <div class="flex-1 overflow-y-auto p-5">
+        <!-- Tab 1: Inventory -->
+        <div id="owner-panel-inv" class="space-y-5">
+          <!-- Add New Tile Form -->
+          <form id="add-tile-form" class="p-4 rounded-xl bg-surface border border-line space-y-3">
+            <div class="text-xs font-semibold text-neutral-900">+ Add New Tile</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <input id="nt-name" type="text" required placeholder="Tile Name (e.g., Ivory Satin Floor)" class="px-3 py-2 text-xs bg-white border border-line rounded-lg" />
+              <input id="nt-brand" type="text" required placeholder="Brand (e.g., Kajaria)" class="px-3 py-2 text-xs bg-white border border-line rounded-lg" />
+              <select id="nt-room" class="px-3 py-2 text-xs bg-white border border-line rounded-lg">
+                <option value="Living Room">Living Room</option>
+                <option value="Bathroom">Bathroom</option>
+                <option value="Kitchen">Kitchen</option>
+                <option value="Parking / Outdoor">Parking / Outdoor</option>
+              </select>
+              <select id="nt-size" class="px-3 py-2 text-xs bg-white border border-line rounded-lg">
+                <option value="2x2 ft">2x2 ft</option>
+                <option value="2x4 ft">2x4 ft</option>
+                <option value="1x1.5 ft">1x1.5 ft</option>
+                <option value="1x4 ft">1x4 ft</option>
+              </select>
+              <select id="nt-finish" class="px-3 py-2 text-xs bg-white border border-line rounded-lg">
+                <option value="Glossy">Glossy</option>
+                <option value="Matte">Matte</option>
+                <option value="Wooden">Wooden</option>
+                <option value="Rustic">Rustic</option>
+              </select>
+              <select id="nt-texture" class="px-3 py-2 text-xs bg-white border border-line rounded-lg">
+                <option value="tex-marble-white">White Marble</option>
+                <option value="tex-marble-beige">Beige Travertine</option>
+                <option value="tex-concrete-grey">Concrete Grey</option>
+                <option value="tex-wood-oak">Oak Wood</option>
+                <option value="tex-wood-walnut">Walnut Wood</option>
+                <option value="tex-terracotta">Terracotta Stone</option>
+                <option value="tex-subway-white">Subway Ceramic</option>
+                <option value="tex-granite-dark">Dark Granite</option>
+                <option value="tex-fluted-sand">Fluted Sand Wall</option>
+                <option value="tex-parking-punch">Outdoor Punch</option>
+              </select>
+              <input id="nt-coverage" type="number" required min="1" step="0.5" value="16" placeholder="Sq. ft. per box" class="px-3 py-2 text-xs bg-white border border-line rounded-lg" />
+              <input id="nt-price" type="number" required min="1" step="1" value="65" placeholder="Price per sq. ft. (₹)" class="px-3 py-2 text-xs bg-white border border-line rounded-lg" />
+            </div>
+            <button type="submit" class="px-4 py-2 text-xs font-medium bg-black text-white rounded-lg hover:bg-neutral-800">
+              Add Tile to Catalog
+            </button>
+          </form>
+
+          <!-- Inventory List -->
+          <div id="owner-inv-list" class="space-y-2.5"></div>
+        </div>
+
+        <!-- Tab 2: Orders -->
+        <div id="owner-panel-orders" class="hidden space-y-3">
+          <div id="owner-orders-list" class="space-y-3"></div>
+          <div id="owner-orders-empty" class="hidden py-12 text-center text-xs text-neutral-500">
+            No orders placed yet. Add a tile to cart and confirm an order to test!
+          </div>
+        </div>
+      </div>
+
+      <!-- Phase 2 Note Footer -->
+      <div class="px-5 py-3 bg-surface border-t border-line text-[11px] text-neutral-500">
+        Ready for Phase 2: Razorpay UPI/Card Gateway • Supabase Cloud DB • GST Invoice PDF • SMS/Email Alerts • Local Google SEO
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] px-4 py-2.5 rounded-full bg-neutral-900 text-white text-xs font-medium shadow-lg transition-all"></div>
+
+  <!-- =====================================================================
+       APPLICATION LOGIC (Vanilla JS — Clean, Modular & Easy to Extend)
+       ===================================================================== -->
+  <script>
+    /**
+     * TOP-LEVEL SHOP CONFIG
+     * Edit this single object to customize the showroom in 30 seconds.
+     */
+    const SHOP_CONFIG = {
+      shopName: "Chandrapur Tile House",
+      tagline: "Quality Tiles & Granite in Chandrapur",
+      whatsappNumber: "919834829258", // Country code + number, no '+'
+      address: "Tadoba Road, Near Civil Lines, Chandrapur, Maharashtra 442401",
+      freeDeliveryThreshold: 15000,
+      localDeliveryFee: 500,
+      wastagePercent: 10,
+      advancePercent: 25,
+      currency: "₹"
+    };
+
+    // Storage keys for browser persistence (Swap with Supabase/Firebase in Phase 2)
+    const STORAGE_KEYS = {
+      tiles: 'cth_tiles_v1',
+      cart: 'cth_cart_v1',
+      orders: 'cth_orders_v1'
+    };
+
+    // 10 Sample Tiles with realistic procedural textures (Demo Data)
+    const INITIAL_TILES = [
+      {
+        id: 't-101',
+        name: 'Calacatta White Glossy',
+        brand: 'Kajaria (Sample)',
+        room: 'Living Room',
+        size: '2x4 ft',
+        finish: 'Glossy',
+        color: 'White',
+        sqFtPerBox: 16,
+        pricePerSqFt: 72,
+        texture: 'tex-marble-white',
+        inStock: true
+      },
+      {
+        id: 't-102',
+        name: 'Warm Travertine Beige',
+        brand: 'Somany (Sample)',
+        room: 'Living Room',
+        size: '2x4 ft',
+        finish: 'Matte',
+        color: 'Beige',
+        sqFtPerBox: 16,
+        pricePerSqFt: 68,
+        texture: 'tex-marble-beige',
+        inStock: true
+      },
+      {
+        id: 't-103',
+        name: 'Urban Concrete Slate',
+        brand: 'Nitco (Sample)',
+        room: 'Living Room',
+        size: '2x2 ft',
+        finish: 'Matte',
+        color: 'Grey',
+        sqFtPerBox: 16,
+        pricePerSqFt: 54,
+        texture: 'tex-concrete-grey',
+        inStock: true
+      },
+      {
+        id: 't-104',
+        name: 'Nordic Oak Wood Plank',
+        brand: 'Orientbell (Sample)',
+        room: 'Living Room',
+        size: '1x4 ft',
+        finish: 'Wooden',
+        color: 'Brown',
+        sqFtPerBox: 12,
+        pricePerSqFt: 85,
+        texture: 'tex-wood-oak',
+        inStock: true
+      },
+      {
+        id: 't-105',
+        name: 'Subway Ceramic Gloss',
+        brand: 'Kajaria (Sample)',
+        room: 'Kitchen',
+        size: '1x1.5 ft',
+        finish: 'Glossy',
+        color: 'White',
+        sqFtPerBox: 9,
+        pricePerSqFt: 62,
+        texture: 'tex-subway-white',
+        inStock: true
+      },
+      {
+        id: 't-106',
+        name: 'Dark Galaxy Granite Look',
+        brand: 'Somany (Sample)',
+        room: 'Kitchen',
+        size: '2x2 ft',
+        finish: 'Glossy',
+        color: 'Black',
+        sqFtPerBox: 16,
+        pricePerSqFt: 78,
+        texture: 'tex-granite-dark',
+        inStock: true
+      },
+      {
+        id: 't-107',
+        name: 'Fluted Sand Wall Tile',
+        brand: 'Nitco (Sample)',
+        room: 'Bathroom',
+        size: '1x1.5 ft',
+        finish: 'Matte',
+        color: 'Sand',
+        sqFtPerBox: 9,
+        pricePerSqFt: 70,
+        texture: 'tex-fluted-sand',
+        inStock: true
+      },
+      {
+        id: 't-108',
+        name: 'Smoked Walnut Strip',
+        brand: 'Orientbell (Sample)',
+        room: 'Bathroom',
+        size: '1x4 ft',
+        finish: 'Wooden',
+        color: 'Dark Brown',
+        sqFtPerBox: 12,
+        pricePerSqFt: 92,
+        texture: 'tex-wood-walnut',
+        inStock: false
+      },
+      {
+        id: 't-109',
+        name: 'Rustic Terracotta Clay',
+        brand: 'Nitco (Sample)',
+        room: 'Parking / Outdoor',
+        size: '2x2 ft',
+        finish: 'Rustic',
+        color: 'Terracotta',
+        sqFtPerBox: 16,
+        pricePerSqFt: 58,
+        texture: 'tex-terracotta',
+        inStock: true
+      },
+      {
+        id: 't-110',
+        name: 'Heavy-Duty Parking Punch',
+        brand: 'Kajaria (Sample)',
+        room: 'Parking / Outdoor',
+        size: '2x2 ft',
+        finish: 'Rustic',
+        color: 'Grey',
+        sqFtPerBox: 16,
+        pricePerSqFt: 48,
+        texture: 'tex-parking-punch',
+        inStock: true
+      }
+    ];
+
+    const ROOM_CATEGORIES = ['All Rooms', 'Living Room', 'Bathroom', 'Kitchen', 'Parking / Outdoor'];
+
+    // Application State
+    let tiles = loadFromStorage(STORAGE_KEYS.tiles, INITIAL_TILES);
+    let cart = loadFromStorage(STORAGE_KEYS.cart, []);
+    let orders = loadFromStorage(STORAGE_KEYS.orders, []);
+
+    let activeRoom = 'All Rooms';
+    let selectedTile = null;
+    let calcMode = 'lw'; // 'lw' or 'area'
+    let toastTimer = null;
+
+    // Helpers
+    function formatINR(amount) {
+      return `${SHOP_CONFIG.currency}${Number(amount || 0).toLocaleString('en-IN')}`;
+    }
+
+    function boxPrice(tile) {
+      return Math.round(tile.pricePerSqFt * tile.sqFtPerBox);
+    }
+
+    function loadFromStorage(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function saveToStorage(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch (e) {
+        // Ignore storage quota errors silently
+      }
+    }
+
+    function showToast(message) {
+      const el = document.getElementById('toast');
+      el.textContent = message;
+      el.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
+    }
+
+    function finishClass(finish) {
+      return finish === 'Glossy' ? 'finish-glossy' : 'finish-matte';
+    }
+
+    // Apply SHOP_CONFIG to DOM
+    function applyConfig() {
+      document.title = `${SHOP_CONFIG.shopName} — Floor, Wall & Parking Tiles`;
+      document.getElementById('header-shop-name').textContent = SHOP_CONFIG.shopName;
+      document.getElementById('header-tagline').textContent = SHOP_CONFIG.tagline;
+      document.getElementById('footer-shop-name').textContent = SHOP_CONFIG.shopName;
+      document.getElementById('footer-copy-name').textContent = SHOP_CONFIG.shopName;
+      document.getElementById('footer-address').textContent = SHOP_CONFIG.address;
+      document.getElementById('footer-year').textContent = new Date().getFullYear();
+      document.getElementById('trust-free-delivery').textContent = `Free Delivery Above ${formatINR(SHOP_CONFIG.freeDeliveryThreshold)}`;
+      document.getElementById('trust-token-option').textContent = `${SHOP_CONFIG.advancePercent}% Token Option`;
+      document.getElementById('delivery-radio-label').textContent = `Local Tempo Delivery (Chandrapur) — ${formatINR(SHOP_CONFIG.localDeliveryFee)}`;
+      document.getElementById('delivery-radio-sub').textContent = `Free delivery on orders above ${formatINR(SHOP_CONFIG.freeDeliveryThreshold)}.`;
+    }
+
+    /* =====================================================================
+       CATALOG & FILTERS
+       ===================================================================== */
+    function renderRoomPills() {
+      const container = document.getElementById('room-pills');
+      container.innerHTML = ROOM_CATEGORIES.map(room => {
+        const isActive = room === activeRoom;
+        return `
+          <button
+            type="button"
+            data-room="${room}"
+            class="px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap border transition-colors ${
+              isActive
+                ? 'bg-black text-white border-black'
+                : 'bg-white text-neutral-700 border-line hover:border-neutral-400'
+            }"
+          >${room}</button>
+        `;
+      }).join('');
+
+      container.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeRoom = btn.dataset.room;
+          renderRoomPills();
+          renderCatalog();
+        });
+      });
+    }
+
+    function getFilteredTiles() {
+      const q = document.getElementById('search-input').value.trim().toLowerCase();
+      const size = document.getElementById('filter-size').value;
+      const finish = document.getElementById('filter-finish').value;
+      const sort = document.getElementById('filter-sort').value;
+
+      let list = tiles.filter(t => {
+        if (activeRoom !== 'All Rooms' && t.room !== activeRoom) return false;
+        if (size !== 'all' && t.size !== size) return false;
+        if (finish !== 'all' && t.finish !== finish) return false;
+        if (q) {
+          const hay = `${t.name} ${t.brand} ${t.color || ''} ${t.room} ${t.finish}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      if (sort === 'price-asc') list.sort((a, b) => a.pricePerSqFt - b.pricePerSqFt);
+      if (sort === 'price-desc') list.sort((a, b) => b.pricePerSqFt - a.pricePerSqFt);
+      return list;
+    }
+
+    function renderCatalog() {
+      const list = getFilteredTiles();
+      const grid = document.getElementById('product-grid');
+      const empty = document.getElementById('catalog-empty');
+      document.getElementById('catalog-count').textContent = `${list.length} ${list.length === 1 ? 'tile' : 'tiles'}`;
+
+      if (!list.length) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+
+      grid.innerHTML = list.map(tile => {
+        const bp = boxPrice(tile);
+        const restockMsg = encodeURIComponent(`Hi ${SHOP_CONFIG.shopName}, please share restock update for "${tile.name}" (${tile.size}).`);
+        return `
+          <article class="group bg-white border border-line rounded-xl overflow-hidden flex flex-col hover:border-neutral-400 transition-all">
+            <div class="relative p-3 pb-0">
+              <div class="tile-swatch ${tile.texture} ${finishClass(tile.finish)} aspect-[4/3] w-full rounded-lg border border-line/80 cursor-pointer" data-open-tile="${tile.id}">
+                <span class="absolute top-2.5 left-2.5 z-[3] px-2 py-0.5 text-[10px] font-medium bg-white/95 backdrop-blur border border-line rounded-md text-neutral-800">
+                  ${tile.finish}
+                </span>
+                <span class="absolute top-2.5 right-2.5 z-[3] px-2 py-0.5 text-[10px] font-medium rounded-md ${
+                  tile.inStock
+                    ? 'bg-emerald-50/95 text-emerald-800 border border-emerald-200'
+                    : 'bg-neutral-100/95 text-neutral-600 border border-neutral-300'
+                }">
+                  ${tile.inStock ? 'In Stock' : 'Out of Stock'}
+                </span>
+              </div>
+            </div>
+
+            <div class="p-4 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="text-[11px] text-neutral-500 font-medium">${tile.brand} • ${tile.size}</div>
+                <h3 class="text-sm font-semibold text-neutral-900 mt-0.5 leading-snug cursor-pointer hover:underline" data-open-tile="${tile.id}">${tile.name}</h3>
+                <div class="text-[11px] text-neutral-500 mt-1">Coverage: ${tile.sqFtPerBox} sq.ft./box</div>
+              </div>
+
+              <div class="mt-4 pt-3 border-t border-line flex items-end justify-between gap-2">
+                <div>
+                  <div class="text-sm font-semibold text-neutral-900">${formatINR(tile.pricePerSqFt)}<span class="text-[11px] font-normal text-neutral-500">/sq.ft.</span></div>
+                  <div class="text-[11px] text-neutral-500">${formatINR(bp)}/box</div>
+                </div>
+
+                ${tile.inStock
+                  ? `<button type="button" data-open-tile="${tile.id}" class="px-3 py-2 text-xs font-medium bg-black text-white rounded-lg hover:bg-neutral-800 transition-colors shrink-0">
+                      Calculate &amp; Buy
+                    </button>`
+                  : `<a href="https://wa.me/${SHOP_CONFIG.whatsappNumber}?text=${restockMsg}" target="_blank" rel="noopener noreferrer" class="px-3 py-2 text-xs font-medium bg-surface text-neutral-800 border border-line rounded-lg hover:bg-neutral-200/70 transition-colors shrink-0">
+                      Enquire Restock
+                    </a>`
+                }
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('[data-open-tile]').forEach(el => {
+        el.addEventListener('click', () => openProductModal(el.dataset.openTile));
+      });
+    }
+
+    /* =====================================================================
+       PRODUCT DETAIL MODAL + SQ. FT. TO BOX CALCULATOR
+       ===================================================================== */
+    function openProductModal(tileId) {
+      const tile = tiles.find(t => t.id === tileId);
+      if (!tile) return;
+      selectedTile = tile;
+
+      document.getElementById('pm-brand-badge').textContent = `${tile.brand} • ${tile.room}`;
+      document.getElementById('pm-name').textContent = tile.name;
+      document.getElementById('pm-price-sqft').textContent = `${formatINR(tile.pricePerSqFt)} / sq.ft.`;
+      document.getElementById('pm-price-box').textContent = `(${formatINR(boxPrice(tile))} / box • ${tile.sqFtPerBox} sq.ft./box)`;
+      document.getElementById('pm-specs-line').textContent = `Size: ${tile.size} • Finish: ${tile.finish}`;
+
+      const stockBadge = document.getElementById('pm-stock-badge');
+      stockBadge.textContent = tile.inStock ? 'In Stock' : 'Out of Stock';
+      stockBadge.className = `px-2 py-0.5 rounded-full text-[11px] font-medium ${
+        tile.inStock ? 'bg-emerald-50 text-emerald-800 border border-emerald-200' : 'bg-neutral-100 text-neutral-600 border border-neutral-300'
+      }`;
+
+      const swatch = document.getElementById('pm-swatch');
+      swatch.className = `tile-swatch w-full aspect-square rounded-xl border border-line shadow-inner transition-all ${tile.texture} ${finishClass(tile.finish)}`;
+      setSwatchGridView(false);
+
+      const addBtn = document.getElementById('pm-add-cart-btn');
+      addBtn.disabled = !tile.inStock;
+      addBtn.textContent = tile.inStock ? 'Add to Cart' : 'Currently Out of Stock';
+      addBtn.className = `w-full py-3 px-4 text-sm font-medium rounded-lg transition-colors ${
+        tile.inStock ? 'bg-black text-white hover:bg-neutral-800' : 'bg-neutral-200 text-neutral-500 cursor-not-allowed'
+      }`;
+
+      recalculateBoxes();
+      document.getElementById('product-modal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeProductModal() {
+      document.getElementById('product-modal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function setSwatchGridView(isGrid) {
+      const swatch = document.getElementById('pm-swatch');
+      const btnSingle = document.getElementById('toggle-single-view');
+      const btnGrid = document.getElementById('toggle-grid-view');
+      if (isGrid) {
+        swatch.classList.add('grout-grid-2x2');
+        btnGrid.className = 'px-2.5 py-1 rounded-md bg-black text-white transition-colors';
+        btnSingle.className = 'px-2.5 py-1 rounded-md text-neutral-600 hover:text-black transition-colors';
+      } else {
+        swatch.classList.remove('grout-grid-2x2');
+        btnSingle.className = 'px-2.5 py-1 rounded-md bg-black text-white transition-colors';
+        btnGrid.className = 'px-2.5 py-1 rounded-md text-neutral-600 hover:text-black transition-colors';
+      }
+    }
+
+    function recalculateBoxes() {
+      if (!selectedTile) return;
+      let rawArea = 0;
+      if (calcMode === 'lw') {
+        const l = parseFloat(document.getElementById('calc-length').value) || 0;
+        const w = parseFloat(document.getElementById('calc-width').value) || 0;
+        rawArea = l * w;
+      } else {
+        rawArea = parseFloat(document.getElementById('calc-area').value) || 0;
+      }
+
+      const addWastage = document.getElementById('calc-wastage').checked;
+      const neededArea = addWastage ? rawArea * (1 + SHOP_CONFIG.wastagePercent / 100) : rawArea;
+      const boxes = Math.max(1, Math.ceil(neededArea / selectedTile.sqFtPerBox));
+
+      document.getElementById('pm-qty-input').value = boxes;
+      updateCalcOutputFromBoxes(boxes, neededArea);
+    }
+
+    function updateCalcOutputFromBoxes(boxes, neededAreaOverride = null) {
+      if (!selectedTile) return;
+      const safeBoxes = Math.max(1, parseInt(boxes, 10) || 1);
+      const coverage = safeBoxes * selectedTile.sqFtPerBox;
+      const total = safeBoxes * boxPrice(selectedTile);
+
+      if (neededAreaOverride !== null) {
+        document.getElementById('calc-out-needed').textContent = `${neededAreaOverride.toFixed(1).replace(/\.0$/, '')} sq. ft.`;
+      }
+      document.getElementById('calc-out-boxes').textContent = `${safeBoxes} ${safeBoxes === 1 ? 'box' : 'boxes'}`;
+      document.getElementById('calc-out-coverage').textContent = `${coverage} sq. ft.`;
+      document.getElementById('calc-out-total').textContent = formatINR(total);
+
+      const waMsg = encodeURIComponent(
+        `Hi ${SHOP_CONFIG.shopName},\nI need a bulk quote for:\n• Tile: ${selectedTile.name}\n• Size: ${selectedTile.size}\n• Quantity: ${safeBoxes} boxes (${coverage} sq. ft.)\n• Website Estimate: ${formatINR(total)}\nPlease share best discount & availability in Chandrapur.`
+      );
+      document.getElementById('pm-whatsapp-quote').href = `https://wa.me/${SHOP_CONFIG.whatsappNumber}?text=${waMsg}`;
+    }
+
+    /* =====================================================================
+       QUICK BOX CALCULATOR
+       ===================================================================== */
+    function updateQuickCalc() {
+      const l = parseFloat(document.getElementById('qc-length').value) || 0;
+      const w = parseFloat(document.getElementById('qc-width').value) || 0;
+      const cov = parseFloat(document.getElementById('qc-coverage').value) || 16;
+      const wastage = document.getElementById('qc-wastage').checked;
+      const needed = wastage ? l * w * (1 + SHOP_CONFIG.wastagePercent / 100) : l * w;
+      const boxes = Math.max(1, Math.ceil(needed / cov));
+      document.getElementById('qc-out-area').textContent = `${needed.toFixed(1).replace(/\.0$/, '')} sq. ft.`;
+      document.getElementById('qc-out-boxes').textContent = `${boxes} ${boxes === 1 ? 'box' : 'boxes'}`;
+    }
+
+    /* =====================================================================
+       CART & CHECKOUT
+       ===================================================================== */
+    function addToCart(tileId, boxes) {
+      const tile = tiles.find(t => t.id === tileId);
+      if (!tile || !tile.inStock) return;
+      const existing = cart.find(i => i.tileId === tileId);
+      if (existing) {
+        existing.boxes += boxes;
+      } else {
+        cart.push({ tileId, boxes });
+      }
+      saveToStorage(STORAGE_KEYS.cart, cart);
+      updateCartBadge();
+      showToast(`Added ${boxes} ${boxes === 1 ? 'box' : 'boxes'} of ${tile.name}`);
+    }
+
+    function updateCartBadge() {
+      const totalBoxes = cart.reduce((sum, i) => sum + i.boxes, 0);
+      document.getElementById('cart-count-badge').textContent = totalBoxes;
+    }
+
+    function getCartTotals() {
+      let subtotal = 0;
+      let totalBoxes = 0;
+      const detailedItems = [];
+
+      cart.forEach(item => {
+        const tile = tiles.find(t => t.id === item.tileId);
+        if (!tile) return;
+        const bp = boxPrice(tile);
+        const lineTotal = bp * item.boxes;
+        subtotal += lineTotal;
+        totalBoxes += item.boxes;
+        detailedItems.push({ ...tile, boxes: item.boxes, boxPrice: bp, lineTotal });
+      });
+
+      const fulfillment = document.querySelector('input[name="fulfillment"]:checked')?.value || 'pickup';
+      const isFreeDelivery = subtotal >= SHOP_CONFIG.freeDeliveryThreshold;
+      const deliveryFee = fulfillment === 'delivery' && !isFreeDelivery && subtotal > 0 ? SHOP_CONFIG.localDeliveryFee : 0;
+      const grandTotal = subtotal + deliveryFee;
+
+      return { detailedItems, subtotal, totalBoxes, fulfillment, isFreeDelivery, deliveryFee, grandTotal };
+    }
+
+    function renderCart() {
+      const { detailedItems, subtotal, totalBoxes, fulfillment, isFreeDelivery, deliveryFee, grandTotal } = getCartTotals();
+      const itemsEl = document.getElementById('cart-items');
+      const emptyEl = document.getElementById('cart-empty');
+      const checkoutSec = document.getElementById('cart-checkout-section');
+      const footerEl = document.getElementById('cart-footer');
+
+      if (!detailedItems.length) {
+        itemsEl.innerHTML = '';
+        emptyEl.classList.remove('hidden');
+        checkoutSec.classList.add('hidden');
+        footerEl.classList.add('hidden');
+        return;
+      }
+
+      emptyEl.classList.add('hidden');
+      checkoutSec.classList.remove('hidden');
+      footerEl.classList.remove('hidden');
+
+      itemsEl.innerHTML = detailedItems.map(item => `
+        <div class="flex gap-3 p-3 rounded-xl border border-line bg-white">
+          <div class="tile-swatch ${item.texture} ${finishClass(item.finish)} w-16 h-16 rounded-lg border border-line shrink-0"></div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-start justify-between gap-2">
+              <div class="truncate">
+                <div class="text-xs font-semibold text-neutral-900 truncate">${item.name}</div>
+                <div class="text-[11px] text-neutral-500">${item.size} • ${formatINR(item.boxPrice)}/box</div>
+              </div>
+              <button type="button" data-remove-cart="${item.id}" class="text-[11px] text-neutral-400 hover:text-red-600">Remove</button>
+            </div>
+            <div class="mt-2.5 flex items-center justify-between">
+              <div class="inline-flex items-center border border-line rounded-md">
+                <button type="button" data-cart-dec="${item.id}" class="w-7 h-7 text-xs hover:bg-surface">−</button>
+                <span class="w-8 text-center text-xs font-semibold">${item.boxes}</span>
+                <button type="button" data-cart-inc="${item.id}" class="w-7 h-7 text-xs hover:bg-surface">+</button>
+              </div>
+              <span class="text-xs font-semibold text-neutral-900">${formatINR(item.lineTotal)}</span>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      itemsEl.querySelectorAll('[data-remove-cart]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          cart = cart.filter(i => i.tileId !== btn.dataset.removeCart);
+          saveToStorage(STORAGE_KEYS.cart, cart);
+          updateCartBadge();
+          renderCart();
+        });
+      });
+      itemsEl.querySelectorAll('[data-cart-dec]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = cart.find(i => i.tileId === btn.dataset.cartDec);
+          if (item && item.boxes > 1) item.boxes -= 1;
+          saveToStorage(STORAGE_KEYS.cart, cart);
+          updateCartBadge();
+          renderCart();
+        });
+      });
+      itemsEl.querySelectorAll('[data-cart-inc]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = cart.find(i => i.tileId === btn.dataset.cartInc);
+          if (item) item.boxes += 1;
+          saveToStorage(STORAGE_KEYS.cart, cart);
+          updateCartBadge();
+          renderCart();
+        });
+      });
+
+      // Free delivery nudge
+      const nudge = document.getElementById('delivery-nudge');
+      if (fulfillment === 'delivery' && !isFreeDelivery) {
+        const diff = SHOP_CONFIG.freeDeliveryThreshold - subtotal;
+        nudge.textContent = `Add ${formatINR(diff)} more for free delivery in Chandrapur!`;
+        nudge.classList.remove('hidden');
+      } else {
+        nudge.classList.add('hidden');
+      }
+
+      // 25% token breakdown
+      const tokenAmt = Math.round(grandTotal * (SHOP_CONFIG.advancePercent / 100));
+      const balanceAmt = grandTotal - tokenAmt;
+      document.getElementById('token-breakdown').textContent =
+        `Pay ${formatINR(tokenAmt)} now via UPI, remaining ${formatINR(balanceAmt)} on delivery.`;
+
+      document.getElementById('cart-total-boxes').textContent = totalBoxes;
+      document.getElementById('cart-subtotal').textContent = formatINR(subtotal);
+      document.getElementById('cart-delivery-fee').textContent = deliveryFee === 0 ? 'Free' : formatINR(deliveryFee);
+      document.getElementById('cart-grand-total').textContent = formatINR(grandTotal);
+    }
+
+    function openCart() {
+      renderCart();
+      document.getElementById('cart-drawer').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeCart() {
+      document.getElementById('cart-drawer').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function handleConfirmOrder() {
+      const name = document.getElementById('co-name').value.trim();
+      const phone = document.getElementById('co-phone').value.trim();
+      const locality = document.getElementById('co-locality').value;
+      const note = document.getElementById('co-note').value.trim();
+      const paymentMode = document.querySelector('input[name="paymentMode"]:checked')?.value || 'cod';
+      const errEl = document.getElementById('checkout-error');
+
+      if (!name) {
+        errEl.textContent = 'Please enter your full name.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+      if (!/^\d{10}$/.test(phone)) {
+        errEl.textContent = 'Please enter a valid 10-digit mobile number.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+      errEl.classList.add('hidden');
+
+      const totals = getCartTotals();
+      if (!totals.detailedItems.length) return;
+
+      const orderId = `CTH-${Math.floor(1000 + Math.random() * 9000)}`;
+      const tokenAmt = paymentMode === 'token' ? Math.round(totals.grandTotal * (SHOP_CONFIG.advancePercent / 100)) : 0;
+
+      const newOrder = {
+        id: orderId,
+        date: new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }),
+        customerName: name,
+        customerPhone: phone,
+        locality,
+        note,
+        fulfillment: totals.fulfillment,
+        paymentMode,
+        tokenAmt,
+        items: totals.detailedItems.map(i => ({
+          name: i.name,
+          size: i.size,
+          boxes: i.boxes,
+          boxPrice: i.boxPrice,
+          lineTotal: i.lineTotal
+        })),
+        totalBoxes: totals.totalBoxes,
+        subtotal: totals.subtotal,
+        deliveryFee: totals.deliveryFee,
+        grandTotal: totals.grandTotal,
+        status: 'New'
+      };
+
+      orders.unshift(newOrder);
+      saveToStorage(STORAGE_KEYS.orders, orders);
+
+      // Clear cart
+      cart = [];
+      saveToStorage(STORAGE_KEYS.cart, cart);
+      updateCartBadge();
+      document.getElementById('checkout-form').reset();
+
+      closeCart();
+      openReceiptModal(newOrder);
+      showToast(`Order ${orderId} confirmed!`);
+    }
+
+    function openReceiptModal(order) {
+      document.getElementById('rec-shop-name').textContent = SHOP_CONFIG.shopName;
+      document.getElementById('rec-address').textContent = SHOP_CONFIG.address;
+      document.getElementById('rec-order-id').textContent = order.id;
+      document.getElementById('rec-date').textContent = order.date;
+      document.getElementById('rec-cust-name').textContent = order.customerName;
+      document.getElementById('rec-cust-phone').textContent = `+91 ${order.customerPhone}`;
+      document.getElementById('rec-fulfillment').textContent = order.fulfillment === 'pickup' ? 'Showroom Pickup' : 'Local Tempo Delivery';
+      document.getElementById('rec-locality').textContent = `${order.locality}${order.note ? ' — ' + order.note : ''}`;
+
+      document.getElementById('rec-items').innerHTML = order.items.map(i => `
+        <div class="flex justify-between gap-2">
+          <span class="text-neutral-700">${i.name} (${i.size}) × ${i.boxes} box</span>
+          <span class="font-medium text-neutral-900 shrink-0">${formatINR(i.lineTotal)}</span>
+        </div>
+      `).join('');
+
+      document.getElementById('rec-subtotal').textContent = formatINR(order.subtotal);
+      document.getElementById('rec-delivery').textContent = order.deliveryFee === 0 ? 'Free' : formatINR(order.deliveryFee);
+      document.getElementById('rec-total').textContent = formatINR(order.grandTotal);
+
+      const payEl = document.getElementById('rec-payment-summary');
+      if (order.paymentMode === 'token') {
+        payEl.textContent = `Payment Mode: ${SHOP_CONFIG.advancePercent}% Token Advance (${formatINR(order.tokenAmt)} via UPI, Balance ${formatINR(order.grandTotal - order.tokenAmt)} on delivery).`;
+      } else {
+        payEl.textContent = 'Payment Mode: Pay at Showroom / On Delivery.';
+      }
+
+      const itemsText = order.items.map(i => `• ${i.name} (${i.size}) x ${i.boxes} boxes = ${formatINR(i.lineTotal)}`).join('\n');
+      const waText = encodeURIComponent(
+        `*New Order — ${SHOP_CONFIG.shopName}*\nOrder ID: ${order.id}\nDate: ${order.date}\n\n*Customer:* ${order.customerName} (${order.customerPhone})\n*Fulfillment:* ${order.fulfillment === 'pickup' ? 'Showroom Pickup' : 'Local Delivery'}\n*Area:* ${order.locality}${order.note ? ' (' + order.note + ')' : ''}\n\n*Items:*\n${itemsText}\n\n*Subtotal:* ${formatINR(order.subtotal)}\n*Delivery:* ${order.deliveryFee === 0 ? 'Free' : formatINR(order.deliveryFee)}\n*Total Estimate:* ${formatINR(order.grandTotal)}\n*Payment:* ${order.paymentMode === 'token' ? `25% Token (${formatINR(order.tokenAmt)})` : 'Pay at Showroom / On Delivery'}`
+      );
+      document.getElementById('rec-whatsapp-btn').href = `https://wa.me/${SHOP_CONFIG.whatsappNumber}?text=${waText}`;
+
+      document.getElementById('receipt-modal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    /* =====================================================================
+       OWNER DEMO PANEL
+       ===================================================================== */
+    function renderOwnerInventory() {
+      const container = document.getElementById('owner-inv-list');
+      container.innerHTML = tiles.map(t => `
+        <div class="p-3 rounded-xl border border-line bg-white flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="tile-swatch ${t.texture} ${finishClass(t.finish)} w-11 h-11 rounded-lg border border-line shrink-0"></div>
+            <div class="min-w-0">
+              <div class="text-xs font-semibold text-neutral-900 truncate">${t.name}</div>
+              <div class="text-[11px] text-neutral-500">${t.brand} • ${t.size} • ${t.sqFtPerBox} sq.ft./box</div>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 shrink-0">
+            <div class="flex items-center border border-line rounded-lg px-2 py-1 bg-surface">
+              <span class="text-[11px] text-neutral-500 mr-1">₹</span>
+              <input type="number" min="1" value="${t.pricePerSqFt}" data-edit-price="${t.id}" class="w-12 text-xs font-semibold bg-transparent focus:outline-none" />
+              <span class="text-[10px] text-neutral-500">/sf</span>
+            </div>
+
+            <button type="button" data-toggle-stock="${t.id}" class="px-2.5 py-1.5 rounded-lg text-[11px] font-medium border ${
+              t.inStock ? 'bg-emerald-50 text-emerald-800 border-emerald-200' : 'bg-neutral-100 text-neutral-600 border-neutral-300'
+            }">
+              ${t.inStock ? 'In Stock' : 'Out'}
+            </button>
+
+            <button type="button" data-delete-tile="${t.id}" class="px-2 py-1.5 rounded-lg text-[11px] text-red-600 hover:bg-red-50">
+              Delete
+            </button>
+          </div>
+        </div>
+      `).join('');
+
+      container.querySelectorAll('[data-edit-price]').forEach(input => {
+        input.addEventListener('change', () => {
+          const tile = tiles.find(t => t.id === input.dataset.editPrice);
+          const val = parseFloat(input.value);
+          if (tile && val > 0) {
+            tile.pricePerSqFt = Math.round(val);
+            saveToStorage(STORAGE_KEYS.tiles, tiles);
+            renderCatalog();
+            showToast(`Updated price for ${tile.name}`);
+          }
+        });
+      });
+
+      container.querySelectorAll('[data-toggle-stock]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const tile = tiles.find(t => t.id === btn.dataset.toggleStock);
+          if (tile) {
+            tile.inStock = !tile.inStock;
+            saveToStorage(STORAGE_KEYS.tiles, tiles);
+            renderOwnerInventory();
+            renderCatalog();
+            showToast(`${tile.name} marked ${tile.inStock ? 'In Stock' : 'Out of Stock'}`);
+          }
+        });
+      });
+
+      container.querySelectorAll('[data-delete-tile]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          tiles = tiles.filter(t => t.id !== btn.dataset.deleteTile);
+          saveToStorage(STORAGE_KEYS.tiles, tiles);
+          renderOwnerInventory();
+          renderCatalog();
+          showToast('Tile deleted');
+        });
+      });
+    }
+
+    function renderOwnerOrders() {
+      document.getElementById('owner-orders-count').textContent = orders.length;
+      const list = document.getElementById('owner-orders-list');
+      const empty = document.getElementById('owner-orders-empty');
+
+      if (!orders.length) {
+        list.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+
+      list.innerHTML = orders.map(o => `
+        <div class="p-4 rounded-xl border border-line bg-white space-y-2 text-xs">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="font-semibold text-neutral-900">${o.id}</span>
+              <span class="text-neutral-400 mx-1">•</span>
+              <span class="text-neutral-500">${o.date}</span>
+              <div class="text-neutral-800 font-medium mt-0.5">${o.customerName} (${o.customerPhone})</div>
+              <div class="text-neutral-500">${o.fulfillment === 'pickup' ? 'Showroom Pickup' : 'Local Delivery'} • ${o.locality}</div>
+            </div>
+            <select data-order-status="${o.id}" class="px-2.5 py-1.5 text-[11px] font-medium border border-line rounded-lg bg-surface">
+              ${['New', 'Confirmed', 'Dispatched', 'Delivered'].map(s => `<option value="${s}" ${o.status === s ? 'selected' : ''}>${s}</option>`).join('')}
+            </select>
+          </div>
+          <div class="pt-2 border-t border-line flex justify-between items-center text-neutral-700">
+            <span>${o.totalBoxes} boxes • ${o.paymentMode === 'token' ? '25% Token' : 'Pay on Delivery/Pickup'}</span>
+            <span class="font-semibold text-neutral-900">${formatINR(o.grandTotal)}</span>
+          </div>
+        </div>
+      `).join('');
+
+      list.querySelectorAll('[data-order-status]').forEach(sel => {
+        sel.addEventListener('change', () => {
+          const ord = orders.find(o => o.id === sel.dataset.orderStatus);
+          if (ord) {
+            ord.status = sel.value;
+            saveToStorage(STORAGE_KEYS.orders, orders);
+            showToast(`Order ${ord.id} status set to ${sel.value}`);
+          }
+        });
+      });
+    }
+
+    /* =====================================================================
+       EVENT WIRING & INIT
+       ===================================================================== */
+    function init() {
+      applyConfig();
+      renderRoomPills();
+      renderCatalog();
+      updateCartBadge();
+      updateQuickCalc();
+
+      // Search & Filter Events
+      ['search-input', 'filter-size', 'filter-finish', 'filter-sort'].forEach(id => {
+        document.getElementById(id).addEventListener('input', renderCatalog);
+        document.getElementById(id).addEventListener('change', renderCatalog);
+      });
+      document.getElementById('clear-filters-btn').addEventListener('click', () => {
+        document.getElementById('search-input').value = '';
+        document.getElementById('filter-size').value = 'all';
+        document.getElementById('filter-finish').value = 'all';
+        document.getElementById('filter-sort').value = 'default';
+        activeRoom = 'All Rooms';
+        renderRoomPills();
+        renderCatalog();
+      });
+
+      // Product Modal Events
+      document.getElementById('close-product-modal').addEventListener('click', closeProductModal);
+      document.getElementById('toggle-single-view').addEventListener('click', () => setSwatchGridView(false));
+      document.getElementById('toggle-grid-view').addEventListener('click', () => setSwatchGridView(true));
+
+      document.getElementById('calc-tab-lw').addEventListener('click', () => {
+        calcMode = 'lw';
+        document.getElementById('calc-panel-lw').classList.remove('hidden');
+        document.getElementById('calc-panel-area').classList.add('hidden');
+        document.getElementById('calc-tab-lw').className = 'py-2 rounded-md bg-white text-black shadow-sm border border-line/60 transition-all';
+        document.getElementById('calc-tab-area').className = 'py-2 rounded-md text-neutral-600 hover:text-black transition-all';
+        recalculateBoxes();
+      });
+      document.getElementById('calc-tab-area').addEventListener('click', () => {
+        calcMode = 'area';
+        document.getElementById('calc-panel-area').classList.remove('hidden');
+        document.getElementById('calc-panel-lw').classList.add('hidden');
+        document.getElementById('calc-tab-area').className = 'py-2 rounded-md bg-white text-black shadow-sm border border-line/60 transition-all';
+        document.getElementById('calc-tab-lw').className = 'py-2 rounded-md text-neutral-600 hover:text-black transition-all';
+        recalculateBoxes();
+      });
+
+      ['calc-length', 'calc-width', 'calc-area', 'calc-wastage'].forEach(id => {
+        document.getElementById(id).addEventListener('input', recalculateBoxes);
+        document.getElementById(id).addEventListener('change', recalculateBoxes);
+      });
+
+      document.getElementById('pm-qty-minus').addEventListener('click', () => {
+        const inp = document.getElementById('pm-qty-input');
+        const next = Math.max(1, (parseInt(inp.value, 10) || 1) - 1);
+        inp.value = next;
+        updateCalcOutputFromBoxes(next);
+      });
+      document.getElementById('pm-qty-plus').addEventListener('click', () => {
+        const inp = document.getElementById('pm-qty-input');
+        const next = (parseInt(inp.value, 10) || 1) + 1;
+        inp.value = next;
+        updateCalcOutputFromBoxes(next);
+      });
+      document.getElementById('pm-qty-input').addEventListener('input', e => {
+        updateCalcOutputFromBoxes(e.target.value);
+      });
+
+      document.getElementById('pm-add-cart-btn').addEventListener('click', () => {
+        if (!selectedTile || !selectedTile.inStock) return;
+        const boxes = Math.max(1, parseInt(document.getElementById('pm-qty-input').value, 10) || 1);
+        addToCart(selectedTile.id, boxes);
+        closeProductModal();
+        openCart();
+      });
+
+      // Quick Calculator Modal
+      document.getElementById('open-quick-calc-btn').addEventListener('click', () => {
+        document.getElementById('quick-calc-modal').classList.remove('hidden');
+      });
+      document.getElementById('close-quick-calc').addEventListener('click', () => {
+        document.getElementById('quick-calc-modal').classList.add('hidden');
+      });
+      document.getElementById('qc-browse-btn').addEventListener('click', () => {
+        document.getElementById('quick-calc-modal').classList.add('hidden');
+        document.getElementById('catalog').scrollIntoView({ behavior: 'smooth' });
+      });
+      ['qc-length', 'qc-width', 'qc-coverage', 'qc-wastage'].forEach(id => {
+        document.getElementById(id).addEventListener('input', updateQuickCalc);
+        document.getElementById(id).addEventListener('change', updateQuickCalc);
+      });
+
+      // Cart Drawer Events
+      document.getElementById('open-cart-btn').addEventListener('click', openCart);
+      document.getElementById('close-cart-btn').addEventListener('click', closeCart);
+      document.querySelectorAll('input[name="fulfillment"]').forEach(r => r.addEventListener('change', renderCart));
+      document.getElementById('confirm-order-btn').addEventListener('click', handleConfirmOrder);
+
+      // Receipt Modal Events
+      document.getElementById('rec-print-btn').addEventListener('click', () => window.print());
+      document.getElementById('rec-close-btn').addEventListener('click', () => {
+        document.getElementById('receipt-modal').classList.add('hidden');
+        document.body.style.overflow = '';
+      });
+
+      // Owner Demo Panel Events
+      document.getElementById('open-owner-btn').addEventListener('click', () => {
+        renderOwnerInventory();
+        renderOwnerOrders();
+        document.getElementById('owner-modal').classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+      });
+      document.getElementById('close-owner-btn').addEventListener('click', () => {
+        document.getElementById('owner-modal').classList.add('hidden');
+        document.body.style.overflow = '';
+      });
+      document.getElementById('owner-tab-inv').addEventListener('click', () => {
+        document.getElementById('owner-panel-inv').classList.remove('hidden');
+        document.getElementById('owner-panel-orders').classList.add('hidden');
+        document.getElementById('owner-tab-inv').className = 'pb-2.5 border-b-2 border-black text-black';
+        document.getElementById('owner-tab-orders').className = 'pb-2.5 border-b-2 border-transparent text-neutral-500 hover:text-black';
+      });
+      document.getElementById('owner-tab-orders').addEventListener('click', () => {
+        document.getElementById('owner-panel-orders').classList.remove('hidden');
+        document.getElementById('owner-panel-inv').classList.add('hidden');
+        document.getElementById('owner-tab-orders').className = 'pb-2.5 border-b-2 border-black text-black';
+        document.getElementById('owner-tab-inv').className = 'pb-2.5 border-b-2 border-transparent text-neutral-500 hover:text-black';
+      });
+
+      document.getElementById('add-tile-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const newTile = {
+          id: `t-${Date.now()}`,
+          name: document.getElementById('nt-name').value.trim(),
+          brand: document.getElementById('nt-brand').value.trim(),
+          room: document.getElementById('nt-room').value,
+          size: document.getElementById('nt-size').value,
+          finish: document.getElementById('nt-finish').value,
+          texture: document.getElementById('nt-texture').value,
+          sqFtPerBox: parseFloat(document.getElementById('nt-coverage').value) || 16,
+          pricePerSqFt: Math.round(parseFloat(document.getElementById('nt-price').value) || 50),
+          inStock: true
+        };
+        tiles.unshift(newTile);
+        saveToStorage(STORAGE_KEYS.tiles, tiles);
+        e.target.reset();
+        renderOwnerInventory();
+        renderCatalog();
+        showToast(`Added "${newTile.name}" to catalog`);
+      });
+
+      document.getElementById('reset-demo-btn').addEventListener('click', () => {
+        tiles = JSON.parse(JSON.stringify(INITIAL_TILES));
+        cart = [];
+        orders = [];
+        saveToStorage(STORAGE_KEYS.tiles, tiles);
+        saveToStorage(STORAGE_KEYS.cart, cart);
+        saveToStorage(STORAGE_KEYS.orders, orders);
+        updateCartBadge();
+        renderCatalog();
+        renderOwnerInventory();
+        renderOwnerOrders();
+        showToast('Demo data reset to defaults');
+      });
+
+      // Backdrop click close for modals
+      ['product-modal', 'quick-calc-modal', 'cart-drawer', 'owner-modal'].forEach(id => {
+        const el = document.getElementById(id);
+        el.addEventListener('click', e => {
+          if (e.target === el) {
+            el.classList.add('hidden');
+            document.body.style.overflow = '';
+          }
+        });
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>
